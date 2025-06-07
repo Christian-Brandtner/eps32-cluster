@@ -1,14 +1,8 @@
 #include <Arduino.h>
+#include <constants.h>
 #include <TM1637Display.h>
-
-#define MAGNET_COUNT_0 10
-#define CYLINDER_COUNT 1
-#define TIRE_DIAMETER 26.5f
-#define TIRE_CIRCUMFERENCE (TIRE_DIAMETER * 3.141593f)
-#define GEAR_RATIO 3.73f
-#define SPEED_ARRAY_SIZE (MAGNET_COUNT_0 * 10)
-#define TACH_ARRAY_SIZE (CYLINDER_COUNT * 35) //210 size for smoothing
-#define TO_MPH (TIRE_CIRCUMFERENCE / (GEAR_RATIO * 1056.0f))
+#include <tachometer.cpp>
+#include <speedometer.cpp>
 
 #define CLK_ONE 5
 #define DIO_ONE 4
@@ -18,62 +12,27 @@
 TM1637Display displayOne(CLK_ONE, DIO_ONE);
 TM1637Display displayTwo(CLK_TWO, DIO_TWO);
 
-volatile unsigned long prevTachTime = 0;
-volatile unsigned long prevSpeedTime = 0;
-volatile unsigned long lastSpeedInterval = 0;
-volatile unsigned long lastTachInterval = 0;
-volatile unsigned long speedTimeArray[SPEED_ARRAY_SIZE] = {0};
-volatile unsigned long tachTimeArray[TACH_ARRAY_SIZE] = {0};
+Tachometer tach;
+Speedometer speed;
+
 volatile int timeCounter = 0;
-
 int brightness = 4;
-float shaftRPM = 0.0f;
-float speed_mph = 0.0f;
-float engine_rpm = 0.0f;
-float speedSeconds = 0.0f;
-float tachSeconds = 0.0f;
 
-unsigned long computeWeightedAverage(const volatile unsigned long *arr, int size)
+void IRAM_ATTR speed_detect()
 {
-  float sum = 0.0;
-  float weightSum = 0.0;
-
-  for (int i = 0; i < size; ++i)
-  {
-    float weight = (i >= (0.8 * size)) ? 2.0 : 1.0;
-    sum += arr[i] * weight;
-    weightSum += weight;
-  }
-
-  return (weightSum > 0) ? (sum / weightSum) : 0;
+  speed.interrupt_code();
 }
-
-void IRAM_ATTR hall_detect_0()
-{
-  unsigned long currentTime = micros();
-  lastSpeedInterval = currentTime - prevSpeedTime;
-  prevSpeedTime = currentTime;
-
-  timeCounter = (timeCounter + 1) % SPEED_ARRAY_SIZE;
-  speedTimeArray[timeCounter] = lastSpeedInterval;
-}
-
 void IRAM_ATTR tach_detect()
 {
-  unsigned long currentTime = micros();
-  lastTachInterval = currentTime - prevTachTime;
-  prevTachTime = currentTime;
-
-  timeCounter = (timeCounter + 1) % TACH_ARRAY_SIZE;
-  tachTimeArray[timeCounter] = lastTachInterval;
+  tach.interrupt_code();
 }
 
 void setup()
 {
   pinMode(2, INPUT_PULLUP);
-  attachInterrupt(digitalPinToInterrupt(2), hall_detect_0, RISING);
-  prevSpeedTime = micros();
-  prevTachTime = micros();
+  attachInterrupt(digitalPinToInterrupt(2), speed_detect, RISING);
+  speed.prevTime = micros();
+  tach.prevTime = micros();
 
   pinMode(33, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(33), tach_detect, RISING);
@@ -85,53 +44,11 @@ void setup()
   displayOne.clear();
   displayTwo.clear();
 }
-void calcSpeed()
-{
-  unsigned long avgSpeedInterval;
-  noInterrupts();
-  avgSpeedInterval = computeWeightedAverage(speedTimeArray, SPEED_ARRAY_SIZE);
-  interrupts();
 
-  if (avgSpeedInterval > 0)
-  {
-    speedSeconds = avgSpeedInterval / 1e6f;
-    shaftRPM = (60.0f / speedSeconds) / MAGNET_COUNT_0;
-
-    if (speedSeconds < 0.5f)
-    {
-      speed_mph = shaftRPM * TO_MPH;
-    }
-    else
-    {
-      speed_mph = 0;
-    }
-  }
-}
-void calcTach()
-{
-  unsigned long avgTachInterval;
-  noInterrupts();
-  avgTachInterval = computeWeightedAverage(tachTimeArray, TACH_ARRAY_SIZE);
-  interrupts();
-
-  if (avgTachInterval > 0)
-  {
-    tachSeconds = avgTachInterval / 1e6f;
-
-    if (tachSeconds < 0.5f)
-    {
-      engine_rpm = (60.0f / tachSeconds)/(CYLINDER_COUNT);
-    }
-    else
-    {
-      engine_rpm = 0;
-    }
-  }
-}
 void display()
 {
-  int displayOneVal = (int)(speed_mph * 100); // e.g., 0.10 -> 10 -> shows as 00:10
-  int displayTwoVal = (int)(engine_rpm);
+  int displayOneVal = (int)(speed.mph * 100); // e.g., 0.10 -> 10 -> shows as 00:10
+  int displayTwoVal = (int)(tach.engine_rpm);
 
   displayOne.showNumberDecEx(displayOneVal, 0b01000000, false);
   displayTwo.showNumberDec(displayTwoVal, false);
@@ -143,8 +60,8 @@ void update(int refreshRate)
   if (millis() - lastUpdate >= 1000 / refreshRate)
   {
     lastUpdate = millis();
-    calcSpeed();
-    calcTach();
+    speed.calcSpeed();
+    tach.calcTach();
     display();
   }
 }
