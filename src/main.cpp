@@ -2,13 +2,15 @@
 #include <TM1637Display.h>
 
 #define MAGNET_COUNT_0 10
-#define CYLINDER_COUNT 1
+#define CYLINDER_COUNT 6
 #define TIRE_DIAMETER 26.5f
 #define TIRE_CIRCUMFERENCE (TIRE_DIAMETER * 3.141593f)
 #define GEAR_RATIO 3.73f
 #define SPEED_ARRAY_SIZE (MAGNET_COUNT_0 * 10)
 #define TACH_ARRAY_SIZE (CYLINDER_COUNT * 35) //210 size for smoothing
 #define TO_MPH (TIRE_CIRCUMFERENCE / (GEAR_RATIO * 1056.0f))
+#define PULSES_PER_REV (CYLINDER_COUNT / 2)
+#define RPM_DIVIDER (60 / PULSES_PER_REV)
 
 #define CLK_ONE 5
 #define DIO_ONE 4
@@ -120,7 +122,7 @@ void calcTach()
 
     if (tachSeconds < 0.5f)
     {
-      engine_rpm = (60.0f / tachSeconds)/(CYLINDER_COUNT);
+      engine_rpm = (RPM_DIVIDER / tachSeconds);
     }
     else
     {
