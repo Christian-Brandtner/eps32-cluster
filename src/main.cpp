@@ -26,7 +26,9 @@ volatile unsigned long lastSpeedInterval = 0;
 volatile unsigned long lastTachInterval = 0;
 volatile unsigned long speedTimeArray[SPEED_ARRAY_SIZE] = {0};
 volatile unsigned long tachTimeArray[TACH_ARRAY_SIZE] = {0};
-volatile int timeCounter = 0;
+volatile int timeCounterTach = 0;
+volatile int timeCounterSpeed = 0;
+
 
 int brightness = 4;
 float shaftRPM = 0.0f;
@@ -56,8 +58,8 @@ void IRAM_ATTR hall_detect_0()
   lastSpeedInterval = currentTime - prevSpeedTime;
   prevSpeedTime = currentTime;
 
-  timeCounter = (timeCounter + 1) % SPEED_ARRAY_SIZE;
-  speedTimeArray[timeCounter] = lastSpeedInterval;
+  timeCounterSpeed = (timeCounterSpeed + 1) % SPEED_ARRAY_SIZE;
+  speedTimeArray[timeCounterSpeed] = lastSpeedInterval;
 }
 
 void IRAM_ATTR tach_detect()
@@ -66,8 +68,8 @@ void IRAM_ATTR tach_detect()
   lastTachInterval = currentTime - prevTachTime;
   prevTachTime = currentTime;
 
-  timeCounter = (timeCounter + 1) % TACH_ARRAY_SIZE;
-  tachTimeArray[timeCounter] = lastTachInterval;
+  timeCounterTach = (timeCounterTach + 1) % TACH_ARRAY_SIZE;
+  tachTimeArray[timeCounterTach] = lastTachInterval;
 }
 
 void setup()
