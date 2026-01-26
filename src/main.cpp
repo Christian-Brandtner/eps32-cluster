@@ -159,8 +159,27 @@ void loop()
 
 /************ PLANS HERE ***********/
 /*
-button to control brightness, wire into dimmer switch, check voltage every 2s, 3.3V = 7 | 1V = 0 | Each 3.2V is one step
-ok button easier
-maybe test getting input from o2 sensor
-also attempt fuel level sensing
- */
+create PCB with:
+- ESP32 headers
+- DRV8834 stepper drivers
+- MCP23017 port expander for additional GPIOs
+- Connectors for:
+  - TM1637 displays
+    - Clock and Data lines
+  - Hall effect sensor
+    - VCC, GND, Signal
+  - Tachometer input
+    - Voltage divider to PIP
+  - Fuel level sensor
+    - Voltage divider
+  - ECT sensor
+    - Voltage divider
+  - Oil pressure sensor
+    - Voltage divider
+  - Battery voltage sensor
+    - Voltage divider
+  - Stepper motors
+  - Power (5V and GND)
+  - Listening pin for EEC-IV diagnostics
+- Include necessary decoupling capacitors and pull-up resistors
+*/
