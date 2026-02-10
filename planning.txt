@@ -1,0 +1,13 @@
+Voltage divider:
+PIP: Sensing unit to comparator
+O2: Sensing Unit: maybe not use
+IAT: 19k ohms normal "cold" temp | if 1k "hot", +5V 220ohms --> sensor (1k ohms) --> ground || 0.04V to 0.9V | 0.27mA to 4.10mA
+ECT: 20k ohms normal "cold" temp | if 1k "hot", +5V 220ohms --> sensor (1k ohms) --> ground || 0.04V to 0.9V | 0.25mA to 4.10mA
+TPS: 5V --> hall sensor + | hall sensor - --> ground | hall sensor S --> 220 ohm --> tap --> gpio && tap --> 330 ohm --> ground
+
+FSU: 5V --> 220ohm --> FSU (10ohm to 70ohm) --> 330ohm --> ground (read between resistor and FSU using ADC) || 2.05V to 2.34V, 
+Oil Pressure: needs testing
+
+
+
+

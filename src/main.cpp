@@ -9,6 +9,8 @@
 #define CLK_TWO 25
 #define DIO_TWO 26
 
+const int refresh = 9;
+
 TM1637Display displayOne(CLK_ONE, DIO_ONE);
 TM1637Display displayTwo(CLK_TWO, DIO_TWO);
 
