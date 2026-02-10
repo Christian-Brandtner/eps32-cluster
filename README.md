@@ -3,7 +3,7 @@
     <h2>Planned Parts:</h2>
     <ul>
         <li>
-            <h3>Displayed information</h3>
+            <h3>Displayed Information</h3>
             <ul>
                 <li>Engine Temp (ECT)</li>
                 <li>Oil Pressure</li>
@@ -23,32 +23,32 @@
             </ul>
         </li>
         <li>
-            <h3>Stepper motor gauge control</h3>
+            <h3>Stepper Motor Gauge Control</h3>
             <ul>
-                <li>x27.168 stepper motors</li>
+                <li>X27.168 stepper motors</li>
                 <li>DRV8834 drivers</li>
                 <li>MCP23017 for extra IO</li>
             </ul>
         </li>
         <li>
-            <h3>Power supply</h3>
+            <h3>Power Supply</h3>
             <ul>
                 <li>
-                <h4>buck converter modules</h4> 
+                <h4>Buck Converter Modules</h4> 
                     <ul>
                         <li>
-                        <h5>input 12V</h5>
+                        <h5>Input 12V</h5>
                             <ul>
                                 <li>TVS diode</li>
                                 <li>+ and - ferrite beads</li>
-                                <li>p-MOSFET for polarity protection</li>
-                                <li>bulk decouplers</li>
+                                <li>P-MOSFET for polarity protection</li>
+                                <li>Bulk decouplers</li>
                             </ul>
                         </li>
                         <li>
-                        <h5>output 5V</h5>
+                        <h5>Output 5V</h5>
                             <ul>
-                                <li>decoupler 40µf</li>
+                                <li>Decoupler 40µf</li>
                             </ul>
                         </li>
                     </ul>
