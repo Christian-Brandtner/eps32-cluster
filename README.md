@@ -33,9 +33,11 @@
         <li>
             <h3>Power supply</h3>
             <ul>
-                <li>buck converter modules
+                <li>
+                <h4>buck converter modules</h4> 
                     <ul>
-                        <li>input 12V
+                        <li>
+                        <h5>input 12V</h5>
                             <ul>
                                 <li>TVS diode</li>
                                 <li>+ and - ferrite beads</li>
@@ -43,17 +45,15 @@
                                 <li>bulk decouplers</li>
                             </ul>
                         </li>
-                        <li>output 5V
+                        <li>
+                        <h5>output 5V</h5>
                             <ul>
                                 <li>decoupler 40µf</li>
                             </ul>
                         </li>
                     </ul>
                 </li>
-
-
             </ul>
-
         </li>
     </ul>
 </section>
