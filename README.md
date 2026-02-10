@@ -1,24 +1,55 @@
-<h1>Custom ESP32 Gauges</h1>
+<h1>ESP32 Based Gauges</h1>
 <section>
-  <h2>Speedometer</h2>
-  <p>A 7-segment display outputting speed determined using a Hall Effect sensor and neodymium magnets on the driveshaft</p>
-</section>
-<section>
-  <h2>Tachometer</h2>
-  <p>A 7-segment display outputting engine RPM calculated using the PIP pulses from the crankshaft position sensor that's part of Ford's old TFI ignition system</p>
-</section>
-<section>
-  <h2>Fuel level</h2>
-  <p>A switched 7-segment display outputting fuel level in percentage calculated based on a properly scaled signal from the Fuel Sending Unit (FSU). Uses same display as tachometer, button press to switch between inputs.</p>
-</section>
-<section>
-  <h2>Other</h2>
-  <ul>
-    <li>Listen to SPOUT and PIP to diagnose spark timing issues</li>
-    <li>Sense voltage from places such as headlights to determine whether they're on for future Raspberry Pi display output</li>
-    <li>Sense grounding for door jam switch. Determine door position and power Pi when opened</li>
-    <li>Sense turn signal voltages for future turn signal digital indicators</li>
-    <li>MAP sensor input for diagnostics</li>
-    <li>Logic for handling diagnostic code output from EEC-IV systems</li>
-  </ul>
+    <h2>Planned Parts:</h2>
+    <ul>
+        <li>Displayed information
+            <ul>
+                <li>Engine Temp (ECT)</li>
+                <li>Oil Pressure</li>
+                <li>Battery Voltage</li>
+                <li>Fuel Level</li>
+                <li>Speedometer</li>
+                <!-- <li>Tachometer</li> -->
+            </ul>
+        </li>
+        <li>Backlight
+            <ul>
+                <li>RGB</li>
+                <li>PWM Dimming</li>
+                <li>Rotary encoder to select hue</li>
+                <li>Switch for bright/dim modes</li>
+            </ul>
+        </li>
+        <li>Stepper motor gauge control
+            <ul>
+                <li>x27.168 stepper motors</li>
+                <li>DRV8834 drivers</li>
+                <li>MCP23017 for extra IO</li>
+            </ul>
+        </li>
+        <li>Power supply
+            <ul>
+                <li>buck converter modules
+                    <ul>
+                        <li>input 12V
+                            <ul>
+                                <li>TVS diode</li>
+                                <li>+ and - ferrite beads</li>
+                                <li>p-MOSFET for polarity protection</li>
+                                <li>bulk decouplers</li>
+                            </ul>
+                        </li>
+                        <li>output 5V
+                            <ul>
+                                <li>decoupler 40µf</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+
+            </ul>
+
+        </li>
+    </ul>
 </section>
