@@ -2,13 +2,15 @@
 #include <TM1637Display.h>
 
 #define MAGNET_COUNT_0 10
-#define CYLINDER_COUNT 1
+#define CYLINDER_COUNT 6
 #define TIRE_DIAMETER 26.5f
 #define TIRE_CIRCUMFERENCE (TIRE_DIAMETER * 3.141593f)
 #define GEAR_RATIO 3.73f
 #define SPEED_ARRAY_SIZE (MAGNET_COUNT_0 * 10)
 #define TACH_ARRAY_SIZE (CYLINDER_COUNT * 35) //210 size for smoothing
 #define TO_MPH (TIRE_CIRCUMFERENCE / (GEAR_RATIO * 1056.0f))
+#define PULSES_PER_REV (CYLINDER_COUNT / 2)
+#define RPM_DIVIDER (60 / PULSES_PER_REV)
 
 #define CLK_ONE 5
 #define DIO_ONE 4
@@ -24,7 +26,9 @@ volatile unsigned long lastSpeedInterval = 0;
 volatile unsigned long lastTachInterval = 0;
 volatile unsigned long speedTimeArray[SPEED_ARRAY_SIZE] = {0};
 volatile unsigned long tachTimeArray[TACH_ARRAY_SIZE] = {0};
-volatile int timeCounter = 0;
+volatile int timeCounterTach = 0;
+volatile int timeCounterSpeed = 0;
+
 
 int brightness = 4;
 float shaftRPM = 0.0f;
@@ -54,8 +58,8 @@ void IRAM_ATTR hall_detect_0()
   lastSpeedInterval = currentTime - prevSpeedTime;
   prevSpeedTime = currentTime;
 
-  timeCounter = (timeCounter + 1) % SPEED_ARRAY_SIZE;
-  speedTimeArray[timeCounter] = lastSpeedInterval;
+  timeCounterSpeed = (timeCounterSpeed + 1) % SPEED_ARRAY_SIZE;
+  speedTimeArray[timeCounterSpeed] = lastSpeedInterval;
 }
 
 void IRAM_ATTR tach_detect()
@@ -64,8 +68,8 @@ void IRAM_ATTR tach_detect()
   lastTachInterval = currentTime - prevTachTime;
   prevTachTime = currentTime;
 
-  timeCounter = (timeCounter + 1) % TACH_ARRAY_SIZE;
-  tachTimeArray[timeCounter] = lastTachInterval;
+  timeCounterTach = (timeCounterTach + 1) % TACH_ARRAY_SIZE;
+  tachTimeArray[timeCounterTach] = lastTachInterval;
 }
 
 void setup()
@@ -120,7 +124,7 @@ void calcTach()
 
     if (tachSeconds < 0.5f)
     {
-      engine_rpm = (60.0f / tachSeconds)/(CYLINDER_COUNT);
+      engine_rpm = (RPM_DIVIDER / tachSeconds);
     }
     else
     {
@@ -155,8 +159,27 @@ void loop()
 
 /************ PLANS HERE ***********/
 /*
-button to control brightness, wire into dimmer switch, check voltage every 2s, 3.3V = 7 | 1V = 0 | Each 3.2V is one step
-ok button easier
-maybe test getting input from o2 sensor
-also attempt fuel level sensing
- */
+create PCB with:
+- ESP32 headers
+- DRV8834 stepper drivers
+- MCP23017 port expander for additional GPIOs
+- Connectors for:
+  - TM1637 displays
+    - Clock and Data lines
+  - Hall effect sensor
+    - VCC, GND, Signal
+  - Tachometer input
+    - Voltage divider to PIP
+  - Fuel level sensor
+    - Voltage divider
+  - ECT sensor
+    - Voltage divider
+  - Oil pressure sensor
+    - Voltage divider
+  - Battery voltage sensor
+    - Voltage divider
+  - Stepper motors
+  - Power (5V and GND)
+  - Listening pin for EEC-IV diagnostics
+- Include necessary decoupling capacitors and pull-up resistors
+*/
