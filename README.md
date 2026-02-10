@@ -43,6 +43,7 @@
                         <li>
                         <h5>Input 12V</h5>
                             <ul>
+                                <li>Fuse</li>
                                 <li>TVS diode</li>
                                 <li>+ and - ferrite beads</li>
                                 <li>P-MOSFET for polarity protection</li>
