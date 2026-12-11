@@ -1,7 +1,7 @@
 <h1>ESP32 Based Gauges</h1>
 <section>
     <h2>Description:</h2>
-    <p>A project involving creating some custom automotive gauges on a budget. Originally I started this as an upgrade to the old/broken gauges in my 1985 Ranger. In addition to being much more smooth and modern, it is also less power hungry and prone to melted wires. Some 3d print and PCB files will be linked here when finished for anyone who wants to replicate this project.</p>
+    <p>A project involving creating some custom automotive gauges on a budget. Originally I started this as an upgrade to the old/broken gauges in my 1985 Ranger. In addition to being much more smooth and modern, it is also less power hungry and less prone to melted wires. Some 3d print and PCB files will be linked here when finished for anyone who wants to replicate this project.</p>
 </section>
 <section>
     <h2>Planned Parts:</h2>
